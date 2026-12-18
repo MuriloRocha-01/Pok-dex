@@ -12,7 +12,7 @@
 <body>
 <main>
     <form class="busca" id="form-busca" autocomplete="off">
-        <input type="text" id="name-search" list="lista-nomes" placeholder="Nome ou número (ex.: pikachu, 6)" aria-label="Nome ou número do Pokémon">
+        <input type="text" id="name-search" list="lista-nomes" placeholder="Nome ou nº (ex.: pikachu)" aria-label="Nome ou número do Pokémon">
         <datalist id="lista-nomes"></datalist>
         <button type="submit" id="btn-search">Procurar</button>
         <button type="button" id="btn-aleatorio" title="Pokémon aleatório" aria-label="Pokémon aleatório">🎲</button>
@@ -49,12 +49,22 @@
             </div>
 
             <div class="stats" id="stats"></div>
+
+            <section class="secao" id="secao-fraquezas" hidden>
+                <h2>Fraquezas</h2>
+                <div class="tipos fraquezas" id="fraquezas"></div>
+            </section>
+
+            <section class="secao" id="secao-evolucoes" hidden>
+                <h2>Evoluções</h2>
+                <div class="evolucoes" id="evolucoes"></div>
+            </section>
         </section>
     </article>
 
     <nav class="favoritos" id="favoritos" aria-label="Favoritos"></nav>
 </main>
 
-<script src="./Js/index.js" defer></script>
+<script type="module" src="./js/main.js"></script>
 </body>
 </html>

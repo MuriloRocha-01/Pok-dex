@@ -124,3 +124,119 @@ h1 { font-size: 30px; font-weight: 500; line-height: 1.2; }
     image-rendering: pixelated;
 }
 .card.vazio #btn-modo-imagem { visibility: hidden; }
+
+.descricao { transition: opacity .3s; }
+.descricao.traduzindo { opacity: .45; }
+
+.pokemon-img { max-width: 100%; }
+.stat span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 480px) {
+    .busca input { font-size: 16px; }
+}
+
+@media (max-width: 360px) {
+    body { padding: 16px 8px; }
+    main { gap: 12px; }
+    .busca { gap: 6px; }
+    .busca input { padding: 10px 12px; }
+    .busca button { padding: 0 12px; font-size: 13px; }
+    .card { border-radius: 22px; }
+    .card-topo { height: 210px; }
+    .bolha { width: 140px; height: 140px; top: 26px; }
+    .pokemon-img { width: 180px; height: 180px; }
+    .pokemon-img.animada { height: 165px; }
+    .icone { width: 32px; height: 32px; font-size: 20px; top: 10px; left: 10px; }
+    #btn-favorito, .icone.modo, .icone.direita { right: 10px; }
+    .icone.modo { top: 50px; }
+    #btn-anterior, .icone.direita { bottom: 10px; }
+    .card-corpo { padding: 24px 16px 20px; }
+    h1 { font-size: 26px; }
+    .grade { gap: 10px; }
+    .valor { font-size: 14px; padding: 7px 4px; }
+    .stat { grid-template-columns: 72px 28px 1fr; font-size: 11px; }
+}
+
+@media (min-width: 700px) {
+    body { align-items: center; padding: 32px 24px; }
+    main { max-width: 760px; gap: 20px; }
+    .busca { max-width: 520px; width: 100%; align-self: center; }
+    .busca input { font-size: 15px; padding: 14px 18px; }
+    .card { display: grid; grid-template-columns: 1fr 1.15fr; border-radius: 32px; }
+    .card-topo {
+        height: auto; min-height: 100%;
+        align-items: center;
+        border-radius: 0 40% 40% 0 / 0 50% 50% 0;
+    }
+    .card-topo { align-items: flex-start; padding-top: 90px; }
+    .bolha { top: 100px; width: 220px; height: 220px; }
+    .pokemon-img { position: sticky; top: 90px; }
+    .pokemon-img { width: 280px; height: 280px; margin-bottom: 0; }
+    .pokemon-img.animada { height: 240px; max-width: 300px; margin-bottom: 0; }
+    .card-topo { padding-right: 12%; }
+    .icone { top: 18px; left: 18px; }
+    #btn-favorito { left: 18px; right: auto; }
+    .icone.modo { top: 18px; left: 62px; right: auto; }
+    #btn-anterior { top: auto; bottom: 18px; left: 18px; }
+    #btn-proximo { top: auto; bottom: 18px; left: 62px; right: auto; }
+    .card-corpo { padding: 32px 30px 28px; }
+    h1 { font-size: 34px; }
+    .descricao { font-size: 14px; }
+    .stat { grid-template-columns: 90px 36px 1fr; font-size: 13px; }
+    .chip { width: 60px; height: 60px; }
+    .chip img { width: 56px; height: 56px; }
+}
+
+@media (min-width: 1100px) {
+    main { max-width: 900px; }
+    .pokemon-img { width: 320px; height: 320px; }
+    .pokemon-img.animada { height: 280px; max-width: 340px; }
+}
+
+.secao { margin-top: 24px; }
+.secao[hidden], .card.vazio .secao { display: none; }
+.secao h2 { font-size: 18px; font-weight: 500; margin-bottom: 12px; }
+.fraquezas { flex-wrap: wrap; }
+.fraquezas .tipo { min-width: calc(50% - 4px); text-align: center; padding: 7px 14px; }
+
+.evolucoes {
+    border: 1px solid #e5e5e5; border-radius: 22px; padding: 16px;
+}
+.evo-grupo { display: flex; flex-direction: column; align-items: stretch; }
+.evo-ramos.multiplos {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 4px 10px;
+    margin-top: 10px; padding: 10px; border-radius: 18px; background: #f6f7fb;
+}
+.evo-aviso { margin-top: 8px; grid-column: 1 / -1; font-size: 12px; color: #555; text-align: center; }
+.evo-ramos.multiplos .evo-seta { text-align: left; padding-left: 8px; margin: 4px 0; }
+.evo-seta {
+    text-align: center; color: #2551c3; font-size: 12px; font-weight: 500; margin: 6px 0;
+}
+
+.evo-cartao {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    padding: 6px 14px 6px 6px; border: 1px solid #e5e5e5; border-radius: 60px;
+    background: #fff; font: inherit; color: inherit; text-align: left; cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+}
+.evo-cartao:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,.08); }
+.evo-cartao.atual { border-color: var(--cor-evo); box-shadow: 0 0 0 2px color-mix(in srgb, var(--cor-evo) 35%, transparent); cursor: default; }
+.evo-foto {
+    flex: none; width: 64px; height: 64px; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--cor-evo) 55%, #fff), var(--cor-evo));
+    display: grid; place-items: center;
+}
+.evo-foto img { width: 64px; height: 64px; image-rendering: pixelated; }
+.evo-info { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.evo-info strong { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evo-info small { font-size: 11px; color: #777; }
+.evo-tipos { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
+.tipo.mini { font-size: 10px; padding: 1px 8px; }
+
+@media (max-width: 360px) {
+    .evolucoes { padding: 10px; }
+    .evo-foto, .evo-foto img { width: 52px; height: 52px; }
+}
+@media (min-width: 700px) {
+    .fraquezas .tipo { min-width: calc(33.33% - 6px); }
+}

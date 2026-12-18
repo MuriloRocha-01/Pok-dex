@@ -11,6 +11,7 @@ O projeto permite pesquisar qualquer Pokémon pelo nome e visualizar suas inform
 - **CSS3**
 - **JavaScript (ES6+)**
 - **PokeAPI** (para obter os dados dos Pokémon)
+- **MyMemory** (para traduzir as descrições)
 
 ---
 
@@ -29,6 +30,9 @@ Este projeto foi desenvolvido para **praticar e reforçar conceitos como:**
 
 - Buscar Pokémon pelo nome ou número, com sugestões enquanto digita
 - Exibir nome, número, tipo(s), descrição, peso, altura, categoria, habilidade, proporção de gênero e atributos base
+- Descrição traduzida para português com a API gratuita [MyMemory](https://mymemory.translated.net) (traduções ficam salvas no navegador; se o serviço falhar, mostra o texto original em inglês)
+- Fraquezas calculadas pela combinação dos tipos (com destaque para fraqueza ×4)
+- Linha evolutiva com condição de evolução (nível, pedra, amizade, troca...) e ramificações, como as do Eevee; clicar numa evolução abre o Pokémon
 - Fundo e card mudam de cor conforme o tipo principal do Pokémon
 - Navegar para o anterior/próximo (botões ‹ › ou setas do teclado) e Pokémon aleatório (🎲)
 - Favoritos salvos no navegador (localStorage)
@@ -56,6 +60,36 @@ Este projeto foi desenvolvido para **praticar e reforçar conceitos como:**
 
 
 
+
+## 🛠️ Como rodar localmente
+
+O projeto usa módulos ES (`<script type="module">`), então precisa ser aberto por um servidor HTTP. Abrir o `index.html` direto do disco não funciona.
+
+```bash
+npm start      # sobe em http://localhost:8080
+npm test       # roda os testes unitários (Node 20+)
+```
+
+Também funciona com a extensão **Live Server** do VS Code.
+
+## 📁 Estrutura
+
+```
+├── index.html
+├── css/index.css
+├── js/
+│   ├── main.js           # estado, busca e eventos
+│   ├── api.js            # chamadas à PokeAPI (timeout, cache e erros)
+│   ├── render.js         # montagem da tela
+│   ├── traducao.js       # tradução das descrições (MyMemory)
+│   ├── armazenamento.js  # favoritos, preferências e cache no localStorage
+│   ├── utils.js          # funções puras (validação, fraquezas, evoluções...)
+│   ├── erros.js          # códigos e mensagens de erro
+│   └── config.js         # constantes, tipos e traduções
+└── tests/utils.test.js   # testes com node:test
+```
+
+---
 
 ## 🔗 Acesse o Projeto
 
