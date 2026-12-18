@@ -67,6 +67,8 @@ Este projeto foi desenvolvido para **praticar e reforçar conceitos como:**
 
 ## 📸 Demonstração do Projeto
 
+<img src="./image/print.lobby.png" width="710" alt="Lobby da Pokédex">
+
 <a > <img src="./image/print.pokedex2.png" width="350"> </a> 
 <a > <img src="./image/print.pokedex.png" width="350"> </a> 
 
