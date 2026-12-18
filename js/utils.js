@@ -1,4 +1,4 @@
-import { CONFIG, COR_PADRAO, ITENS_EVOLUCAO, TIPOS } from "./config.js";
+import { CONFIG, COR_PADRAO, ITENS_EVOLUCAO, RARIDADES, TIPOS } from "./config.js";
 import { CodigoErro, ErroPokedex } from "./erros.js";
 
 export const capitalizar = (texto = "") => texto.charAt(0).toUpperCase() + texto.slice(1);
@@ -50,6 +50,15 @@ export function escolherImagem(sprites, preferirAnimada) {
         ?? null;
     const url = (preferirAnimada ? animada ?? arte : arte ?? animada) ?? CONFIG.IMAGEM_RESERVA;
     return { url, animada: url === animada, temAnimada: animada !== null };
+}
+
+export function classificarRaridade(especie) {
+    if (!especie) return null;
+    const chave = (especie.is_mythical && "mitico")
+        || (especie.is_legendary && "lendario")
+        || (especie.is_baby && "bebe")
+        || "comum";
+    return { chave, ...RARIDADES[chave] };
 }
 
 export function proporcaoGenero(taxaFemea) {

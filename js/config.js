@@ -40,6 +40,13 @@ export const TIPOS = Object.freeze({
     fairy: { id: 18, nome: "Fada", cor: "#ec8fe6" },
 });
 
+export const RARIDADES = Object.freeze({
+    mitico: { nome: "Mítico", icone: "✨" },
+    lendario: { nome: "Lendário", icone: "👑" },
+    bebe: { nome: "Bebê", icone: "🍼" },
+    comum: { nome: "Comum", icone: "●" },
+});
+
 export const NOMES_STATS = Object.freeze({
     hp: "HP",
     attack: "Ataque",

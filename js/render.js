@@ -2,6 +2,7 @@ import { CONFIG, NOMES_STATS } from "./config.js";
 import { mensagemDoErro } from "./erros.js";
 import {
     capitalizar,
+    classificarRaridade,
     dadosDoTipo,
     escolherImagem,
     formatarDecimal,
@@ -27,6 +28,7 @@ export const ui = {
     status: $("status"),
     nome: $("name"),
     numero: $("order"),
+    raridade: $("raridade"),
     tipos: $("tipos"),
     descricao: $("descricao"),
     peso: $("peso"),
@@ -95,6 +97,7 @@ export function mostrarErro(codigo, { temPokemonNaTela }) {
         ui.card.classList.add("vazio");
         ui.nome.textContent = "???";
         ui.numero.textContent = "Nº---";
+        ui.raridade.hidden = true;
     }
 }
 
@@ -110,6 +113,7 @@ export function mostrarPokemon({ pokemon, especie, habilidade }) {
     ui.imagem.alt = `Imagem de ${nome}`;
     ui.nome.textContent = nome;
     ui.numero.textContent = formatarNumeroPokedex(pokemon.id);
+    mostrarRaridade(classificarRaridade(especie));
     ui.tipos.replaceChildren(...tipos.map((tipo) => criarEtiquetaTipo(tipo)));
 
     ui.peso.textContent = `${formatarDecimal(pokemon.weight / 10)} kg`;
@@ -142,6 +146,17 @@ export function mostrarDescricao(texto, { traduzindo = false, idioma } = {}) {
     ui.descricao.classList.toggle("traduzindo", traduzindo);
     if (idioma) ui.descricao.setAttribute("lang", idioma);
     else ui.descricao.removeAttribute("lang");
+}
+
+function mostrarRaridade(raridade) {
+    ui.raridade.hidden = !raridade;
+    if (!raridade) return;
+    ui.raridade.className = `raridade ${raridade.chave}`;
+    ui.raridade.replaceChildren(
+        criar("span", { texto: raridade.icone, atributos: { "aria-hidden": "true" } }),
+        criar("span", { texto: raridade.nome }),
+    );
+    ui.raridade.setAttribute("aria-label", `Raridade: ${raridade.nome}`);
 }
 
 function mostrarGenero(taxaFemea) {

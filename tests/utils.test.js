@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { CodigoErro } from "../js/erros.js";
 import {
     calcularFraquezas,
+    classificarRaridade,
     descreverCondicao,
     escolherImagem,
     formatarNumeroPokedex,
@@ -118,5 +119,21 @@ describe("funções auxiliares", () => {
         ];
         assert.equal(textoNoIdioma(entradas, "flavor_text"), "New text");
         assert.equal(textoNoIdioma([...entradas, { language: { name: "pt-br" }, flavor_text: "Texto" }], "flavor_text"), "Texto");
+    });
+});
+
+describe("classificarRaridade", () => {
+    it("identifica Pokémon comuns", () => {
+        assert.equal(classificarRaridade({ is_legendary: false, is_mythical: false, is_baby: false }).chave, "comum");
+    });
+
+    it("identifica lendários, míticos e bebês", () => {
+        assert.equal(classificarRaridade({ is_legendary: true }).nome, "Lendário");
+        assert.equal(classificarRaridade({ is_mythical: true }).nome, "Mítico");
+        assert.equal(classificarRaridade({ is_baby: true }).nome, "Bebê");
+    });
+
+    it("retorna nulo sem dados da espécie", () => {
+        assert.equal(classificarRaridade(null), null);
     });
 });

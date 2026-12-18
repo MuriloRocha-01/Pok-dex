@@ -31,6 +31,7 @@ Este projeto foi desenvolvido para **praticar e reforçar conceitos como:**
 - Buscar Pokémon pelo nome ou número, com sugestões enquanto digita
 - Exibir nome, número, tipo(s), descrição, peso, altura, categoria, habilidade, proporção de gênero e atributos base
 - Descrição traduzida para português com a API gratuita [MyMemory](https://mymemory.translated.net) (traduções ficam salvas no navegador; se o serviço falhar, mostra o texto original em inglês)
+- Selo de raridade: Comum, Bebê, Lendário ou Mítico (campos is_baby, is_legendary e is_mythical da PokeAPI)
 - Fraquezas calculadas pela combinação dos tipos (com destaque para fraqueza ×4)
 - Linha evolutiva com condição de evolução (nível, pedra, amizade, troca...) e ramificações, como as do Eevee; clicar numa evolução abre o Pokémon
 - Fundo e card mudam de cor conforme o tipo principal do Pokémon
