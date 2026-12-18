@@ -1,133 +1,126 @@
-*{
-    margin: 0;
-    padding: 0;
-    font-family: sans-serif;
-    box-sizing: border-box;
-}
+@property --cor { syntax: "<color>"; inherits: true; initial-value: #7096e2; }
 
-body{
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    font-family: "Poppins", Arial, sans-serif;
+    --cor: #7096e2;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--cor) 55%, #fff), color-mix(in srgb, var(--cor) 85%, #000));
+    background-attachment: fixed;
+    transition: --cor .6s;
+    color: #2b2b2b;
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: 100vh;
-    font-family: Arial, sans-serif;
-    background:linear-gradient(to bottom, #6ab7f5, #FFF) ;
+    padding: 24px 12px;
 }
 
+main { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 16px; }
+
+/* Busca */
+.busca { display: flex; gap: 8px; }
+.busca input {
+    flex: 1; min-width: 0; padding: 12px 16px; border: none; border-radius: 14px;
+    font: inherit; font-size: 14px; outline: none; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+}
+.busca button {
+    border: none; border-radius: 14px; padding: 0 16px; font: inherit; font-weight: 600;
+    background: #2b2b2b; color: #fff; cursor: pointer;
+}
+.busca button:hover { background: #000; }
+
+/* Card */
 .card {
-    background-color: #FFF;
-    padding: 30px;
-    border-radius: 15px;
-    width: 400px;
-    height: 500px;
-    text-align: center;
-    box-shadow: 0 0 12px rgba(0,0,0,0.1);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    background: #fff; border-radius: 28px; overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0,0,0,.2);
+    transition: opacity .2s;
 }
+.card.carregando { opacity: .55; }
 
+.card-topo {
+    position: relative; height: 250px;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--cor) 70%, #fff), var(--cor));
+    border-radius: 0 0 50% 50% / 0 0 22% 22%;
+    display: flex; justify-content: center; align-items: flex-end;
+    transition: background .4s;
+}
+.bolha {
+    position: absolute; width: 170px; height: 170px; top: 30px;
+    background: rgba(255,255,255,.25); border-radius: 50% 0 50% 50%; transform: rotate(-45deg);
+}
 .pokemon-img {
-    object-fit: contain;
-    max-width: 300px;
-    width: 200px;
-    height: 200px;
-    margin-bottom: 15px;
-    box-shadow: 10px 10px 62px rgba(0,0,0,0.15); 
-    border-radius: 20px; 
+    position: relative; width: 220px; height: 220px; object-fit: contain;
+    margin-bottom: -20px; filter: drop-shadow(0 10px 12px rgba(0,0,0,.2));
+}
+.icone {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    width: 36px; height: 36px; border: none; border-radius: 50%;
+    background: rgba(255,255,255,.2); color: #fff; font-size: 24px; line-height: 1; cursor: pointer;
+}
+.icone:hover { background: rgba(255,255,255,.4); }
+#btn-favorito { left: auto; right: 14px; font-size: 20px; }
+#btn-favorito.ativo { color: #e84a5f; background: #fff; }
+.icone.direita { top: auto; bottom: 14px; left: auto; right: 14px; }
+#btn-anterior { top: auto; bottom: 14px; }
+
+.card-corpo { padding: 30px 22px 24px; }
+.status { font-size: 13px; margin-bottom: 14px; padding: 10px 14px; border-radius: 14px; }
+.status:empty { display: none; }
+.status.info { background: #eef3ff; color: #2551c3; }
+.status.erro { background: #fdecee; color: #b3261e; border: 1px solid #f5c2c7; animation: tremer .35s; }
+.status strong { display: block; font-weight: 600; }
+.status span { font-size: 12px; opacity: .85; }
+@keyframes tremer { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.card.vazio .pokemon-img { visibility: hidden; }
+.busca button:disabled { opacity: .6; cursor: wait; }
+h1 { font-size: 30px; font-weight: 500; line-height: 1.2; }
+.numero { color: #777; font-size: 14px; margin-bottom: 12px; }
+
+.tipos { display: flex; gap: 8px; margin-bottom: 14px; }
+.tipo { color: #fff; font-size: 13px; padding: 5px 16px; border-radius: 30px; }
+
+.descricao { font-size: 13px; color: #444; line-height: 1.55; margin-bottom: 16px; min-height: 40px; }
+
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin-bottom: 18px; }
+.rotulo { display: block; font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.rotulo.centro { text-align: center; }
+.valor {
+    display: block; text-align: center; padding: 8px; border: 1px solid #e5e5e5; border-radius: 14px;
+    font-size: 15px; font-weight: 500;
 }
 
+.barra { height: 8px; background: #ff7596; border-radius: 8px; overflow: hidden; }
+.barra span { display: block; height: 100%; background: #2551c3; transition: width .4s; }
+.barra.sem-genero { background: #ddd; }
+.barra.sem-genero span { width: 0 !important; }
+.legenda { display: flex; justify-content: space-between; font-size: 12px; color: #555; margin-top: 4px; }
 
-input{
-    padding: 20px 0;
-    margin:15px 0;
-   max-width: 400px;
-   width: 300px;
-   border-radius: 2px;
-   border:none;
-   transition: 0.6s;
-   font-size: 1rem;
-   font-weight: bold; 
+.stats { margin-top: 18px; display: grid; gap: 6px; }
+.stat { display: grid; grid-template-columns: 80px 32px 1fr; align-items: center; font-size: 12px; color: #555; }
+.stat b { font-weight: 600; color: #2b2b2b; }
+.trilho { height: 6px; background: #eee; border-radius: 6px; overflow: hidden; }
+.trilho i { display: block; height: 100%; background: var(--cor); border-radius: 6px; transition: width .4s; }
+
+/* Favoritos */
+.favoritos { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chip {
+    width: 52px; height: 52px; border: none; border-radius: 50%; background: rgba(255,255,255,.85);
+    cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.12);
 }
+.chip img { width: 48px; height: 48px; image-rendering: pixelated; }
+.chip:hover { transform: scale(1.08); }
 
-input:focus {
-    outline: none;
-    box-shadow: 5px 10px 15px rgba(0,0,0,0.15); 
+.card.vazio .barra { background: #ddd; }
+.card.vazio .barra span { width: 0; }
+.card.vazio #btn-anterior,
+.card.vazio #btn-proximo,
+.card.vazio #btn-favorito { visibility: hidden; }
+
+.icone.modo { top: 58px; left: auto; right: 14px; font-size: 15px; }
+.icone[hidden] { display: none; }
+.pokemon-img.animada {
+    width: auto; height: 200px; max-width: 240px;
+    margin-bottom: -6px;
+    image-rendering: pixelated;
 }
-
-#name {
-    font-size: 1.8rem;
-    text-align: center;
-    margin: 5px;
-    text-transform: capitalize;
-}
-
-button{
-    text-align: center;
-    max-width: 400px;
-    width: 300px;
-    padding: 15px 0;
-    background-color: #83c8f7;
-    border: none;
-    cursor: pointer;
-    color: #FFF;
-    font-weight: bold;
-    font-size: 1rem;
-    border-radius: 8px;
-    margin-bottom: 10px;
-    transition: 0.6s;
-}
-
-button:hover {
-    background-color: #3792d8;
-}
-#natureza{
-    font-size: 1.4rem;
-    text-align: center;
-    text-transform: capitalize;
-    margin: 2px;
-}
-
-#order{
-    font-size: 1.3rem;
-    margin-bottom: 5px;
-}
-
-@media (max-width: 480px) {
-
-    .card {
-        padding: 20px;
-        border-radius: 12px;
-    }
-
-    .pokemon-img {
-        width: 160px;
-    }
-
-    #name {
-        font-size: 1.5rem;
-    }
-
-    #natureza, #order {
-        font-size: 1.2rem;
-    }
-
-    input, button {
-        max-width: 100%;
-        font-size: 0.9rem;
-    }
-}
-
-/* TABLETS */
-@media (max-width: 768px) {
-
-    .card {
-        width: 350px;
-    }
-
-    .pokemon-img {
-        width: 180px;
-        height: 180px;
-    }
-}
+.card.vazio #btn-modo-imagem { visibility: hidden; }

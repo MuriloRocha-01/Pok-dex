@@ -1,31 +1,60 @@
 <!DOCTYPE html>
-<html lang="pt-Br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokédex</title>
-     
-    <link rel="icon" href="/favicons/pokeball.ico">
-
+    <link rel="icon" href="./favicons/pokeball.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/index.css">
 </head>
 <body>
 <main>
-        <div class="card">
-            <img class="pokemon-img" id="imagepoke" src="" alt=" ">
-    
-    
-            <input type="text" name="pokemon-name" id="name-search" placeholder="Name or Number" required>
-            <button id="btn-search">Procurar Pokémon</button>
-            <span id="name">... </span><span id="order">...</span>
-            <span id="natureza">...</span>
-            
-        </div>
+    <form class="busca" id="form-busca" autocomplete="off">
+        <input type="text" id="name-search" list="lista-nomes" placeholder="Nome ou número (ex.: pikachu, 6)" aria-label="Nome ou número do Pokémon">
+        <datalist id="lista-nomes"></datalist>
+        <button type="submit" id="btn-search">Procurar</button>
+        <button type="button" id="btn-aleatorio" title="Pokémon aleatório" aria-label="Pokémon aleatório">🎲</button>
+    </form>
+
+    <article class="card" id="card" aria-busy="false">
+        <header class="card-topo">
+            <button class="icone" id="btn-anterior" aria-label="Pokémon anterior">‹</button>
+            <button class="icone" id="btn-favorito" aria-label="Adicionar aos favoritos" aria-pressed="false">♡</button>
+            <div class="bolha" aria-hidden="true"></div>
+            <img class="pokemon-img" id="imagepoke" src="" alt="">
+            <button class="icone modo" id="btn-modo-imagem" type="button" hidden>▶</button>
+            <button class="icone direita" id="btn-proximo" aria-label="Próximo Pokémon">›</button>
+        </header>
+
+        <section class="card-corpo">
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+            <h1 id="name">…</h1>
+            <p class="numero" id="order">Nº000</p>
+            <div class="tipos" id="tipos"></div>
+            <p class="descricao" id="descricao"></p>
+
+            <div class="grade">
+                <div><span class="rotulo">⚖ Peso</span><span class="valor" id="peso">–</span></div>
+                <div><span class="rotulo">↕ Altura</span><span class="valor" id="altura">–</span></div>
+                <div><span class="rotulo">▦ Categoria</span><span class="valor" id="categoria">–</span></div>
+                <div><span class="rotulo">✦ Habilidade</span><span class="valor" id="habilidade">–</span></div>
+            </div>
+
+            <div class="genero">
+                <span class="rotulo centro">Gênero</span>
+                <div class="barra" id="barra-genero" role="img" aria-label="Proporção de gênero"><span id="barra-macho"></span></div>
+                <div class="legenda"><span id="pct-macho">♂ –</span><span id="pct-femea">♀ –</span></div>
+            </div>
+
+            <div class="stats" id="stats"></div>
+        </section>
+    </article>
+
+    <nav class="favoritos" id="favoritos" aria-label="Favoritos"></nav>
 </main>
 
-
-
-    <script src="/Js/index.js"></script>
-    
+<script src="./Js/index.js" defer></script>
 </body>
 </html>
