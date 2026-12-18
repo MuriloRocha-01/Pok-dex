@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
 import { ORDENACOES } from "../js/config.js";
-import { filtrarPokemon, intersecao, ordenarPokemon } from "../js/utils.js";
+import { filtrarPokemon, intersecao, ordenarPokemon, paginasVisiveis, RETICENCIAS as R } from "../js/utils.js";
 
 const lista = [
     { id: 6, nome: "charizard" },
@@ -69,5 +69,25 @@ describe("intersecao", () => {
 
     it("cruza os ids de vários filtros", () => {
         assert.deepEqual(intersecao(new Set([1, 2, 3]), new Set([2, 3, 4])), new Set([2, 3]));
+    });
+});
+
+describe("paginasVisiveis", () => {
+    it("mostra reticências só no fim quando está no começo", () => {
+        assert.deepEqual(paginasVisiveis(1, 43), [1, 2, R, 43]);
+    });
+
+    it("mostra reticências dos dois lados no meio", () => {
+        assert.deepEqual(paginasVisiveis(10, 43), [1, R, 9, 10, 11, R, 43]);
+    });
+
+    it("mostra reticências só no começo quando está no fim", () => {
+        assert.deepEqual(paginasVisiveis(43, 43), [1, R, 42, 43]);
+    });
+
+    it("não usa reticências quando cabem todas as páginas", () => {
+        assert.deepEqual(paginasVisiveis(2, 3), [1, 2, 3]);
+        assert.deepEqual(paginasVisiveis(1, 1), [1]);
+        assert.deepEqual(paginasVisiveis(1, 0), []);
     });
 });

@@ -2,12 +2,14 @@ import { $, criar } from "./dom.js";
 import { CONFIG, GERACOES, ORDENACOES, TIPOS } from "./config.js";
 import { buscarIdsDaGeracao, buscarIdsDoTipo, buscarTipos, listarPokemon } from "./api.js";
 import {
-    capitalizar,
     dadosDoTipo,
     filtrarPokemon,
     formatarNumeroPokedex,
+    formatarSlug,
     intersecao,
     ordenarPokemon,
+    paginasVisiveis,
+    RETICENCIAS,
 } from "./utils.js";
 
 const POR_PAGINA = 24;
@@ -28,15 +30,16 @@ const ui = {
     limpar: $("limpar"),
     erro: $("erro"),
     tentarDeNovo: $("tentar-de-novo"),
-    sentinela: $("sentinela"),
-    carregarMais: $("carregar-mais"),
+    paginacao: $("paginacao"),
     voltarTopo: $("voltar-topo"),
+    aleatorio: $("aleatorio"),
+    ano: $("ano"),
 };
 
 const estado = {
     todos: [],
     filtrados: [],
-    exibidos: 0,
+    pagina: 1,
     versao: 0,
     filtros: { busca: "", tipo: "", geracao: "", ordem: ORDENACOES.NUMERO_CRESCENTE },
 };
@@ -59,9 +62,9 @@ function criarEtiquetaTipo(tipo) {
 }
 
 function criarCartao({ id, nome }, posicao) {
-    const nomeFormatado = capitalizar(nome);
+    const nomeFormatado = formatarSlug(nome);
     const item = criar("li", { classe: "cartao carregando" });
-    item.style.setProperty("--atraso", `${(posicao % POR_PAGINA) * 35}ms`);
+    item.style.setProperty("--atraso", `${posicao * 35}ms`);
 
     const link = criar("a", {
         classe: "cartao-link",
@@ -103,20 +106,45 @@ async function preencherTipos(cartao, id) {
     }
 }
 
-function carregarMais() {
-    const proximos = estado.filtrados.slice(estado.exibidos, estado.exibidos + POR_PAGINA);
-    if (!proximos.length) return;
+const totalDePaginas = () => Math.ceil(estado.filtrados.length / POR_PAGINA);
 
-    const inicio = estado.exibidos;
-    ui.grade.append(...proximos.map((pokemon, indice) => criarCartao(pokemon, inicio + indice)));
-    estado.exibidos += proximos.length;
-    atualizarRodapeDaLista();
+function mostrarPagina(pagina) {
+    estado.pagina = Math.min(Math.max(1, pagina), Math.max(1, totalDePaginas()));
+    const inicio = (estado.pagina - 1) * POR_PAGINA;
+    const itens = estado.filtrados.slice(inicio, inicio + POR_PAGINA);
+    ui.grade.replaceChildren(...itens.map(criarCartao));
+    montarPaginacao();
 }
 
-function atualizarRodapeDaLista() {
-    const restantes = estado.filtrados.length - estado.exibidos;
-    ui.carregarMais.hidden = restantes <= 0;
-    ui.sentinela.hidden = restantes <= 0;
+function criarBotaoPagina(texto, pagina, { rotulo, atual = false, desativado = false } = {}) {
+    const botao = criar("button", {
+        classe: atual ? "pagina atual" : "pagina",
+        texto,
+        atributos: { type: "button", "data-pagina": String(pagina), "aria-label": rotulo ?? `Página ${pagina}` },
+    });
+    if (atual) botao.setAttribute("aria-current", "page");
+    botao.disabled = desativado;
+    return botao;
+}
+
+function montarPaginacao() {
+    const total = totalDePaginas();
+    ui.paginacao.hidden = total <= 1;
+    if (total <= 1) return;
+
+    const { pagina } = estado;
+    ui.paginacao.replaceChildren(
+        criarBotaoPagina("‹", pagina - 1, { rotulo: "Página anterior", desativado: pagina === 1 }),
+        ...paginasVisiveis(pagina, total).map((item) => (item === RETICENCIAS
+            ? criar("span", { classe: "reticencias", texto: RETICENCIAS, atributos: { "aria-hidden": "true" } })
+            : criarBotaoPagina(String(item), item, { atual: item === pagina }))),
+        criarBotaoPagina("›", pagina + 1, { rotulo: "Próxima página", desativado: pagina === total }),
+    );
+}
+
+function irParaPagina(pagina) {
+    mostrarPagina(pagina);
+    ui.resumo.scrollIntoView({ behavior: movimentoReduzido ? "auto" : "smooth", block: "start" });
 }
 
 function atualizarResumo() {
@@ -145,12 +173,10 @@ async function aplicarFiltros() {
 
         const filtrados = filtrarPokemon(estado.todos, { busca: estado.filtros.busca, idsPermitidos: permitidos });
         estado.filtrados = ordenarPokemon(filtrados, estado.filtros.ordem);
-        estado.exibidos = 0;
-        ui.grade.replaceChildren();
         ui.vazio.hidden = estado.filtrados.length > 0;
         ui.erro.hidden = true;
         atualizarResumo();
-        carregarMais();
+        mostrarPagina(1);
     } catch {
         if (versao === estado.versao) ui.erro.hidden = false;
     } finally {
@@ -267,15 +293,19 @@ function registrarEventos() {
 
     ui.limpar.addEventListener("click", limparFiltros);
     ui.tentarDeNovo.addEventListener("click", iniciarLista);
-    ui.carregarMais.addEventListener("click", carregarMais);
-
-    new IntersectionObserver((entradas) => {
-        if (entradas.some((entrada) => entrada.isIntersecting)) carregarMais();
-    }, { rootMargin: "600px 0px" }).observe(ui.sentinela);
+    ui.paginacao.addEventListener("click", (evento) => {
+        const botao = evento.target.closest(".pagina");
+        if (botao && !botao.disabled) irParaPagina(Number(botao.dataset.pagina));
+    });
 
     window.addEventListener("scroll", () => {
         ui.voltarTopo.classList.toggle("visivel", window.scrollY > 800);
     }, { passive: true });
+    ui.aleatorio.addEventListener("click", () => {
+        const pokemon = estado.todos[Math.floor(Math.random() * estado.todos.length)];
+        if (pokemon) location.href = `./pokemon.html#${pokemon.nome}`;
+    });
+
     ui.voltarTopo.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: movimentoReduzido ? "auto" : "smooth" });
     });
@@ -293,6 +323,7 @@ async function iniciarLista() {
 }
 
 function iniciar() {
+    ui.ano.textContent = new Date().getFullYear();
     montarGeracoes();
     montarFiltroTipos();
     montarVitrine();

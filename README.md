@@ -30,9 +30,10 @@ Este projeto foi desenvolvido para **praticar e reforçar conceitos como:**
 
 ### Lobby (página inicial)
 
-- Grade com todos os 1025 Pokémon, carregada aos poucos conforme a rolagem
+- Grade com todos os 1025 Pokémon, 24 por página, com paginação numerada (1 2 … 43)
 - Busca por nome ou número, filtro por tipo e por geração, e ordenação por número ou nome
 - Faixa animada com Pokémon sorteados, cartões com efeito 3D ao passar o mouse e brilho na cor do tipo
+- Footer com links de navegação, fontes de dados e autor
 - Clicar num Pokémon abre a tela de detalhes, com transição suave entre as páginas
 
 ### Tela de detalhes (`pokemon.html`)
@@ -91,7 +92,7 @@ Também funciona com a extensão **Live Server** do VS Code.
 ├── css/lobby.css         # estilo do lobby
 ├── css/index.css         # estilo dos detalhes
 ├── js/
-│   ├── lobby.js          # lobby: lista, filtros e rolagem infinita
+│   ├── lobby.js          # lobby: lista, filtros e paginação
 │   ├── main.js           # detalhes: estado, busca e eventos
 │   ├── dom.js            # funções para criar elementos
 │   ├── api.js            # chamadas à PokeAPI (timeout, cache e erros)

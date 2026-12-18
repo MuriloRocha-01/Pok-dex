@@ -139,3 +139,20 @@ export function intersecao(...conjuntos) {
     const [primeiro, ...resto] = validos;
     return new Set([...primeiro].filter((id) => resto.every((conjunto) => conjunto.has(id))));
 }
+
+export const RETICENCIAS = "…";
+
+export function paginasVisiveis(atual, total, vizinhos = 1) {
+    if (total <= 1) return total === 1 ? [1] : [];
+    const inicio = Math.max(2, atual - vizinhos);
+    const fim = Math.min(total - 1, atual + vizinhos);
+    const meio = Array.from({ length: Math.max(0, fim - inicio + 1) }, (_, indice) => inicio + indice);
+
+    return [
+        1,
+        ...(inicio > 2 ? [RETICENCIAS] : []),
+        ...meio,
+        ...(fim < total - 1 ? [RETICENCIAS] : []),
+        total,
+    ];
+}

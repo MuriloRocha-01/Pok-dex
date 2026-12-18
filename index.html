@@ -14,10 +14,8 @@
 </head>
 <body>
     <div class="fundo" aria-hidden="true">
-        <span class="orbe orbe-1"></span>
-        <span class="orbe orbe-2"></span>
-        <span class="orbe orbe-3"></span>
-        <span class="malha"></span>
+        <span class="marca-dagua"></span>
+        <span class="pontos"></span>
     </div>
 
     <header class="topo">
@@ -78,14 +76,45 @@
             <button type="button" class="botao" id="tentar-de-novo">Tentar de novo</button>
         </div>
 
-        <div class="sentinela" id="sentinela" aria-hidden="true"></div>
-        <button type="button" class="botao carregar-mais" id="carregar-mais" hidden>Carregar mais Pokémon</button>
+        <nav class="paginacao" id="paginacao" aria-label="Páginas" hidden></nav>
     </main>
 
     <button type="button" class="voltar-topo" id="voltar-topo" aria-label="Voltar ao topo">↑</button>
 
     <footer class="rodape">
-        Dados da <a href="https://pokeapi.co" target="_blank" rel="noopener">PokeAPI</a> · Feito por Murilo Rocha
+        <div class="rodape-conteudo">
+            <div class="rodape-marca">
+                <div class="rodape-titulo">
+                    <span class="pokebola pequena" aria-hidden="true"></span>
+                    <strong>Pokédex</strong>
+                </div>
+                <p>Projeto de estudo feito com HTML, CSS e JavaScript puro, consumindo dados públicos da PokeAPI.</p>
+            </div>
+
+            <nav class="rodape-coluna" aria-label="Navegação">
+                <h2>Navegar</h2>
+                <a href="#controles">Buscar Pokémon</a>
+                <a href="./pokemon.html#pikachu">Ver um Pokémon</a>
+                <button type="button" class="link" id="aleatorio">Pokémon aleatório</button>
+            </nav>
+
+            <nav class="rodape-coluna" aria-label="Fontes de dados">
+                <h2>Dados</h2>
+                <a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer">PokeAPI</a>
+                <a href="https://mymemory.translated.net" target="_blank" rel="noopener noreferrer">MyMemory (tradução)</a>
+            </nav>
+
+            <nav class="rodape-coluna" aria-label="Autor">
+                <h2>Autor</h2>
+                <a href="https://github.com/MuriloRocha-01" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://github.com/MuriloRocha-01/Pok-dex" target="_blank" rel="noopener noreferrer">Código do projeto</a>
+            </nav>
+        </div>
+
+        <div class="rodape-base">
+            <p>© <span id="ano">2026</span> Murilo Rocha</p>
+            <p>Pokémon e os nomes dos Pokémon são marcas registradas de seus respectivos donos. Este é um projeto de fã, sem fins lucrativos.</p>
+        </div>
     </footer>
 
     <script type="module" src="./js/lobby.js"></script>
