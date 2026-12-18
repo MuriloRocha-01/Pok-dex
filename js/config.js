@@ -8,6 +8,7 @@ export const CONFIG = Object.freeze({
     POKEMON_INICIAL: "charizard",
     IMAGEM_RESERVA: `${SPRITES_URL}/items/poke-ball.png`,
     spriteUrl: (id) => `${SPRITES_URL}/pokemon/${id}.png`,
+    iconeTipoUrl: (id) => `${SPRITES_URL}/types/generation-viii/sword-shield/small/${id}.png`,
 });
 
 export const CHAVES_ARMAZENAMENTO = Object.freeze({
@@ -19,24 +20,24 @@ export const CHAVES_ARMAZENAMENTO = Object.freeze({
 export const COR_PADRAO = "#888";
 
 export const TIPOS = Object.freeze({
-    normal: { nome: "Normal", cor: "#a8a77a" },
-    fire: { nome: "Fogo", cor: "#ff9c54" },
-    water: { nome: "Água", cor: "#5a9ce8" },
-    electric: { nome: "Elétrico", cor: "#f4d23c" },
-    grass: { nome: "Grama", cor: "#63bc5a" },
-    ice: { nome: "Gelo", cor: "#73cec0" },
-    fighting: { nome: "Lutador", cor: "#ce416b" },
-    poison: { nome: "Venenoso", cor: "#ab6ac8" },
-    ground: { nome: "Terra", cor: "#d97845" },
-    flying: { nome: "Voador", cor: "#89aae3" },
-    psychic: { nome: "Psíquico", cor: "#fa7179" },
-    bug: { nome: "Inseto", cor: "#91c12f" },
-    rock: { nome: "Pedra", cor: "#c5b78c" },
-    ghost: { nome: "Fantasma", cor: "#5269ad" },
-    dragon: { nome: "Dragão", cor: "#0b6dc3" },
-    dark: { nome: "Sombrio", cor: "#5a5465" },
-    steel: { nome: "Aço", cor: "#5a8ea2" },
-    fairy: { nome: "Fada", cor: "#ec8fe6" },
+    normal: { id: 1, nome: "Normal", cor: "#a8a77a" },
+    fire: { id: 10, nome: "Fogo", cor: "#ff9c54" },
+    water: { id: 11, nome: "Água", cor: "#5a9ce8" },
+    electric: { id: 13, nome: "Elétrico", cor: "#f4d23c" },
+    grass: { id: 12, nome: "Grama", cor: "#63bc5a" },
+    ice: { id: 15, nome: "Gelo", cor: "#73cec0" },
+    fighting: { id: 2, nome: "Lutador", cor: "#ce416b" },
+    poison: { id: 4, nome: "Venenoso", cor: "#ab6ac8" },
+    ground: { id: 5, nome: "Terra", cor: "#d97845" },
+    flying: { id: 3, nome: "Voador", cor: "#89aae3" },
+    psychic: { id: 14, nome: "Psíquico", cor: "#fa7179" },
+    bug: { id: 7, nome: "Inseto", cor: "#91c12f" },
+    rock: { id: 6, nome: "Pedra", cor: "#c5b78c" },
+    ghost: { id: 8, nome: "Fantasma", cor: "#5269ad" },
+    dragon: { id: 16, nome: "Dragão", cor: "#0b6dc3" },
+    dark: { id: 17, nome: "Sombrio", cor: "#5a5465" },
+    steel: { id: 9, nome: "Aço", cor: "#5a8ea2" },
+    fairy: { id: 18, nome: "Fada", cor: "#ec8fe6" },
 });
 
 export const NOMES_STATS = Object.freeze({

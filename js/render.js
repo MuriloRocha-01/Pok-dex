@@ -54,9 +54,15 @@ function criar(tag, { classe, texto, atributos = {} } = {}) {
 }
 
 function criarEtiquetaTipo(tipo, { classe = "tipo", texto } = {}) {
-    const { nome, cor } = dadosDoTipo(tipo);
-    const etiqueta = criar("span", { classe, texto: texto ?? nome });
+    const { id, nome, cor } = dadosDoTipo(tipo);
+    const etiqueta = criar("span", { classe });
     etiqueta.style.background = cor;
+    if (id) {
+        const icone = criar("img", { classe: "tipo-icone", atributos: { src: CONFIG.iconeTipoUrl(id), alt: "", loading: "lazy" } });
+        icone.addEventListener("error", () => icone.remove(), { once: true });
+        etiqueta.append(icone);
+    }
+    etiqueta.append(criar("span", { texto: texto ?? nome }));
     return etiqueta;
 }
 

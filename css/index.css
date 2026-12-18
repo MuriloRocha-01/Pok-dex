@@ -240,3 +240,11 @@ h1 { font-size: 30px; font-weight: 500; line-height: 1.2; }
 @media (min-width: 700px) {
     .fraquezas .tipo { min-width: calc(33.33% - 6px); }
 }
+
+.tipo { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-left: 4px; }
+.tipo-icone {
+    width: 24px; height: 24px; flex: none;
+    border-radius: 50%; background: #fff; padding: 2px;
+}
+.tipo.mini { gap: 3px; padding-left: 2px; }
+.tipo.mini .tipo-icone { width: 14px; height: 14px; padding: 1px; }
