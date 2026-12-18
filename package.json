@@ -1,0 +1,15 @@
+{
+  "name": "pokedex",
+  "version": "2.0.0",
+  "description": "Pokédex com dados da PokeAPI, feita com HTML, CSS e JavaScript puro.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve . -l 8080",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "MuriloRocha-01"
+}
