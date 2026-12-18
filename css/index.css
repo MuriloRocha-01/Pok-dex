@@ -268,3 +268,14 @@ h1 { font-size: 30px; font-weight: 500; line-height: 1.2; }
     background: linear-gradient(135deg, #c79bf2, #7b5cf0, #4fc3f7); color: #fff;
     box-shadow: 0 2px 8px rgba(123, 92, 240, .45);
 }
+
+@view-transition { navigation: auto; }
+
+.voltar {
+    align-self: flex-start;
+    color: #fff; font-size: 14px; font-weight: 500; text-decoration: none;
+    padding: 6px 14px; border-radius: 30px;
+    background: rgba(0, 0, 0, .18); backdrop-filter: blur(6px);
+    transition: background .2s;
+}
+.voltar:hover { background: rgba(0, 0, 0, .3); }

@@ -8,6 +8,7 @@ export const CONFIG = Object.freeze({
     POKEMON_INICIAL: "charizard",
     IMAGEM_RESERVA: `${SPRITES_URL}/items/poke-ball.png`,
     spriteUrl: (id) => `${SPRITES_URL}/pokemon/${id}.png`,
+    arteUrl: (id) => `${SPRITES_URL}/pokemon/other/official-artwork/${id}.png`,
     iconeTipoUrl: (id) => `${SPRITES_URL}/types/generation-viii/sword-shield/small/${id}.png`,
 });
 
@@ -45,6 +46,25 @@ export const RARIDADES = Object.freeze({
     lendario: { nome: "Lendário", icone: "👑" },
     bebe: { nome: "Bebê", icone: "🍼" },
     comum: { nome: "Comum", icone: "●" },
+});
+
+export const GERACOES = Object.freeze([
+    { id: 1, nome: "Geração I", regiao: "Kanto" },
+    { id: 2, nome: "Geração II", regiao: "Johto" },
+    { id: 3, nome: "Geração III", regiao: "Hoenn" },
+    { id: 4, nome: "Geração IV", regiao: "Sinnoh" },
+    { id: 5, nome: "Geração V", regiao: "Unova" },
+    { id: 6, nome: "Geração VI", regiao: "Kalos" },
+    { id: 7, nome: "Geração VII", regiao: "Alola" },
+    { id: 8, nome: "Geração VIII", regiao: "Galar" },
+    { id: 9, nome: "Geração IX", regiao: "Paldea" },
+]);
+
+export const ORDENACOES = Object.freeze({
+    NUMERO_CRESCENTE: "numero-crescente",
+    NUMERO_DECRESCENTE: "numero-decrescente",
+    NOME_A_Z: "nome-a-z",
+    NOME_Z_A: "nome-z-a",
 });
 
 export const NOMES_STATS = Object.freeze({

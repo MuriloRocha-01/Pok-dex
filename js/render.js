@@ -1,3 +1,4 @@
+import { $, criar } from "./dom.js";
 import { CONFIG, NOMES_STATS } from "./config.js";
 import { mensagemDoErro } from "./erros.js";
 import {
@@ -10,8 +11,6 @@ import {
     proporcaoGenero,
     textoNoIdioma,
 } from "./utils.js";
-
-const $ = (id) => document.getElementById(id);
 
 export const ui = {
     form: $("form-busca"),
@@ -46,14 +45,6 @@ export const ui = {
     secaoEvolucoes: $("secao-evolucoes"),
     evolucoes: $("evolucoes"),
 };
-
-function criar(tag, { classe, texto, atributos = {} } = {}) {
-    const elemento = document.createElement(tag);
-    if (classe) elemento.className = classe;
-    if (texto != null) elemento.textContent = texto;
-    Object.entries(atributos).forEach(([nome, valor]) => elemento.setAttribute(nome, valor));
-    return elemento;
-}
 
 function criarEtiquetaTipo(tipo, { classe = "tipo", texto } = {}) {
     const { id, nome, cor } = dadosDoTipo(tipo);

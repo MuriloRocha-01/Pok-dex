@@ -4,7 +4,7 @@ import { calcularFraquezas, descreverCondicao, idDaUrl } from "./utils.js";
 
 const cache = new Map();
 
-async function buscarJson(url) {
+export async function buscarJson(url) {
     if (cache.has(url)) return cache.get(url);
     if (!navigator.onLine) throw new ErroPokedex(CodigoErro.SEM_INTERNET);
 
@@ -71,4 +71,26 @@ export async function buscarLinhaEvolutiva(especie) {
 export async function listarNomes() {
     const { results } = await buscarJson(`${CONFIG.API_URL}/pokemon?limit=${CONFIG.MAX_ID}`);
     return results.map(({ name }) => name);
+}
+
+export async function listarPokemon() {
+    const { results } = await buscarJson(`${CONFIG.API_URL}/pokemon?limit=${CONFIG.MAX_ID}`);
+    return results.map(({ name, url }) => ({ id: idDaUrl(url), nome: name }));
+}
+
+const idsValidos = (urls) => new Set(urls.map(idDaUrl).filter((id) => id <= CONFIG.MAX_ID));
+
+export async function buscarIdsDoTipo(tipo) {
+    const { pokemon } = await buscarJson(`${CONFIG.API_URL}/type/${tipo}`);
+    return idsValidos(pokemon.map(({ pokemon: item }) => item.url));
+}
+
+export async function buscarIdsDaGeracao(geracao) {
+    const { pokemon_species: especies } = await buscarJson(`${CONFIG.API_URL}/generation/${geracao}`);
+    return idsValidos(especies.map(({ url }) => url));
+}
+
+export async function buscarTipos(id) {
+    const { types } = await buscarJson(`${CONFIG.API_URL}/pokemon/${id}`);
+    return types.map(({ type }) => type.name);
 }

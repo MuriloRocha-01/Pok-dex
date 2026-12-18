@@ -28,6 +28,16 @@ Este projeto foi desenvolvido para **praticar e reforçar conceitos como:**
 
 ## 🔍 Funcionalidades
 
+### Lobby (página inicial)
+
+- Grade com todos os 1025 Pokémon, carregada aos poucos conforme a rolagem
+- Busca por nome ou número, filtro por tipo e por geração, e ordenação por número ou nome
+- Faixa animada com Pokémon sorteados, cartões com efeito 3D ao passar o mouse e brilho na cor do tipo
+- Clicar num Pokémon abre a tela de detalhes, com transição suave entre as páginas
+
+### Tela de detalhes (`pokemon.html`)
+
+
 - Buscar Pokémon pelo nome ou número, com sugestões enquanto digita
 - Exibir nome, número, tipo(s), descrição, peso, altura, categoria, habilidade, proporção de gênero e atributos base
 - Descrição traduzida para português com a API gratuita [MyMemory](https://mymemory.translated.net) (traduções ficam salvas no navegador; se o serviço falhar, mostra o texto original em inglês)
@@ -37,7 +47,7 @@ Este projeto foi desenvolvido para **praticar e reforçar conceitos como:**
 - Fundo e card mudam de cor conforme o tipo principal do Pokémon
 - Navegar para o anterior/próximo (botões ‹ › ou setas do teclado) e Pokémon aleatório (🎲)
 - Favoritos salvos no navegador (localStorage)
-- Link direto para um Pokémon (ex.: `index.html#pikachu`)
+- Link direto para um Pokémon (ex.: `pokemon.html#pikachu`)
 
 ### ⚠️ Tratamento de erros
 
@@ -76,10 +86,14 @@ Também funciona com a extensão **Live Server** do VS Code.
 ## 📁 Estrutura
 
 ```
-├── index.html
-├── css/index.css
+├── index.html            # lobby
+├── pokemon.html          # detalhes
+├── css/lobby.css         # estilo do lobby
+├── css/index.css         # estilo dos detalhes
 ├── js/
-│   ├── main.js           # estado, busca e eventos
+│   ├── lobby.js          # lobby: lista, filtros e rolagem infinita
+│   ├── main.js           # detalhes: estado, busca e eventos
+│   ├── dom.js            # funções para criar elementos
 │   ├── api.js            # chamadas à PokeAPI (timeout, cache e erros)
 │   ├── render.js         # montagem da tela
 │   ├── traducao.js       # tradução das descrições (MyMemory)
@@ -87,7 +101,7 @@ Também funciona com a extensão **Live Server** do VS Code.
 │   ├── utils.js          # funções puras (validação, fraquezas, evoluções...)
 │   ├── erros.js          # códigos e mensagens de erro
 │   └── config.js         # constantes, tipos e traduções
-└── tests/utils.test.js   # testes com node:test
+└── tests/                # testes com node:test
 ```
 
 ---

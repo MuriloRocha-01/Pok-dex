@@ -1,4 +1,4 @@
-import { CONFIG, COR_PADRAO, ITENS_EVOLUCAO, RARIDADES, TIPOS } from "./config.js";
+import { CONFIG, COR_PADRAO, ITENS_EVOLUCAO, ORDENACOES, RARIDADES, TIPOS } from "./config.js";
 import { CodigoErro, ErroPokedex } from "./erros.js";
 
 export const capitalizar = (texto = "") => texto.charAt(0).toUpperCase() + texto.slice(1);
@@ -109,4 +109,33 @@ export function descreverCondicao(detalhe) {
 
     if (condicoes.length) return condicoes.join(" · ");
     return gatilho === "level-up" ? "Subir de nível" : "Condição especial";
+}
+
+export function filtrarPokemon(lista, { busca = "", idsPermitidos = null } = {}) {
+    const termo = busca.trim().toLowerCase().replace(/^#?0*(?=\d)/, "");
+    const porNumero = /^\d+$/.test(termo);
+
+    return lista.filter(({ id, nome }) => {
+        if (idsPermitidos && !idsPermitidos.has(id)) return false;
+        if (!termo) return true;
+        return porNumero ? String(id).startsWith(termo) : nome.includes(termo.replace(/\s+/g, "-"));
+    });
+}
+
+const COMPARADORES = {
+    [ORDENACOES.NUMERO_CRESCENTE]: (a, b) => a.id - b.id,
+    [ORDENACOES.NUMERO_DECRESCENTE]: (a, b) => b.id - a.id,
+    [ORDENACOES.NOME_A_Z]: (a, b) => a.nome.localeCompare(b.nome),
+    [ORDENACOES.NOME_Z_A]: (a, b) => b.nome.localeCompare(a.nome),
+};
+
+export function ordenarPokemon(lista, ordem = ORDENACOES.NUMERO_CRESCENTE) {
+    return [...lista].sort(COMPARADORES[ordem] ?? COMPARADORES[ORDENACOES.NUMERO_CRESCENTE]);
+}
+
+export function intersecao(...conjuntos) {
+    const validos = conjuntos.filter(Boolean);
+    if (!validos.length) return null;
+    const [primeiro, ...resto] = validos;
+    return new Set([...primeiro].filter((id) => resto.every((conjunto) => conjunto.has(id))));
 }

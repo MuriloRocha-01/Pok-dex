@@ -3,71 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pokédex com todos os Pokémon, filtros por tipo e geração, feita com dados da PokeAPI.">
+    <meta name="theme-color" content="#070b1a">
     <title>Pokédex</title>
     <link rel="icon" href="./favicons/pokeball.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./css/index.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/lobby.css">
 </head>
 <body>
-<main>
-    <form class="busca" id="form-busca" autocomplete="off">
-        <input type="text" id="name-search" list="lista-nomes" placeholder="Nome ou nº (ex.: pikachu)" aria-label="Nome ou número do Pokémon">
-        <datalist id="lista-nomes"></datalist>
-        <button type="submit" id="btn-search">Procurar</button>
-        <button type="button" id="btn-aleatorio" title="Pokémon aleatório" aria-label="Pokémon aleatório">🎲</button>
-    </form>
+    <div class="fundo" aria-hidden="true">
+        <span class="orbe orbe-1"></span>
+        <span class="orbe orbe-2"></span>
+        <span class="orbe orbe-3"></span>
+        <span class="malha"></span>
+    </div>
 
-    <article class="card" id="card" aria-busy="false">
-        <header class="card-topo">
-            <button class="icone" id="btn-anterior" aria-label="Pokémon anterior">‹</button>
-            <button class="icone" id="btn-favorito" aria-label="Adicionar aos favoritos" aria-pressed="false">♡</button>
-            <div class="bolha" aria-hidden="true"></div>
-            <img class="pokemon-img" id="imagepoke" src="" alt="">
-            <button class="icone modo" id="btn-modo-imagem" type="button" hidden>▶</button>
-            <button class="icone direita" id="btn-proximo" aria-label="Próximo Pokémon">›</button>
-        </header>
-
-        <section class="card-corpo">
-            <p class="status" id="status" role="status" aria-live="polite"></p>
-            <h1 id="name">…</h1>
-            <div class="linha-numero">
-                <p class="numero" id="order">Nº000</p>
-                <span class="raridade" id="raridade" hidden></span>
+    <header class="topo">
+        <div class="marca">
+            <span class="pokebola" aria-hidden="true"></span>
+            <div>
+                <h1>Pokédex</h1>
+                <p class="subtitulo"><span id="total">1025</span> Pokémon para explorar</p>
             </div>
-            <div class="tipos" id="tipos"></div>
-            <p class="descricao" id="descricao"></p>
+        </div>
+    </header>
 
-            <div class="grade">
-                <div><span class="rotulo">⚖ Peso</span><span class="valor" id="peso">–</span></div>
-                <div><span class="rotulo">↕ Altura</span><span class="valor" id="altura">–</span></div>
-                <div><span class="rotulo">▦ Categoria</span><span class="valor" id="categoria">–</span></div>
-                <div><span class="rotulo">✦ Habilidade</span><span class="valor" id="habilidade">–</span></div>
-            </div>
+    <section class="vitrine" aria-hidden="true">
+        <div class="faixa" id="faixa-1"></div>
+        <div class="faixa reversa" id="faixa-2"></div>
+    </section>
 
-            <div class="genero">
-                <span class="rotulo centro">Gênero</span>
-                <div class="barra" id="barra-genero" role="img" aria-label="Proporção de gênero"><span id="barra-macho"></span></div>
-                <div class="legenda"><span id="pct-macho">♂ –</span><span id="pct-femea">♀ –</span></div>
-            </div>
+    <main class="conteudo">
+        <form class="controles" id="controles" role="search" autocomplete="off">
+            <label class="campo-busca">
+                <span class="sr-only">Buscar por nome ou número</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                <input type="search" id="busca" placeholder="Buscar por nome ou nº">
+            </label>
 
-            <div class="stats" id="stats"></div>
+            <label class="seletor">
+                <span class="sr-only">Geração</span>
+                <select id="geracao">
+                    <option value="">Gerações</option>
+                </select>
+            </label>
 
-            <section class="secao" id="secao-fraquezas" hidden>
-                <h2>Fraquezas</h2>
-                <div class="tipos fraquezas" id="fraquezas"></div>
-            </section>
+            <label class="seletor">
+                <span class="sr-only">Ordenar</span>
+                <select id="ordem">
+                    <option value="numero-crescente">Menor número</option>
+                    <option value="numero-decrescente">Maior número</option>
+                    <option value="nome-a-z">Nome A–Z</option>
+                    <option value="nome-z-a">Nome Z–A</option>
+                </select>
+            </label>
+        </form>
 
-            <section class="secao" id="secao-evolucoes" hidden>
-                <h2>Evoluções</h2>
-                <div class="evolucoes" id="evolucoes"></div>
-            </section>
-        </section>
-    </article>
+        <div class="filtro-tipos" id="filtro-tipos" role="group" aria-label="Filtrar por tipo"></div>
 
-    <nav class="favoritos" id="favoritos" aria-label="Favoritos"></nav>
-</main>
+        <p class="resumo" id="resumo" role="status" aria-live="polite"></p>
 
-<script type="module" src="./js/main.js"></script>
+        <ul class="grade" id="grade"></ul>
+
+        <div class="vazio" id="vazio" hidden>
+            <span class="pokebola grande" aria-hidden="true"></span>
+            <p>Nenhum Pokémon encontrado.</p>
+            <button type="button" class="botao" id="limpar">Limpar filtros</button>
+        </div>
+
+        <div class="erro" id="erro" hidden>
+            <p>Não foi possível carregar a lista de Pokémon.</p>
+            <button type="button" class="botao" id="tentar-de-novo">Tentar de novo</button>
+        </div>
+
+        <div class="sentinela" id="sentinela" aria-hidden="true"></div>
+        <button type="button" class="botao carregar-mais" id="carregar-mais" hidden>Carregar mais Pokémon</button>
+    </main>
+
+    <button type="button" class="voltar-topo" id="voltar-topo" aria-label="Voltar ao topo">↑</button>
+
+    <footer class="rodape">
+        Dados da <a href="https://pokeapi.co" target="_blank" rel="noopener">PokeAPI</a> · Feito por Murilo Rocha
+    </footer>
+
+    <script type="module" src="./js/lobby.js"></script>
 </body>
 </html>
