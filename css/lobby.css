@@ -368,3 +368,16 @@ h1 {
     *, *::before, *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
     .cartao { opacity: 1; transform: none; }
 }
+
+.abas { display: flex; gap: 6px; margin-bottom: 22px; }
+.abas a {
+    padding: 8px 18px; border-radius: 30px; text-decoration: none;
+    color: var(--texto-suave); font-weight: 500; font-size: 14px;
+    border: 1px solid var(--borda); background: var(--fundo-elevado);
+    transition: color .2s, border-color .2s;
+}
+.abas a:hover { color: var(--texto); border-color: var(--neon); }
+.abas a[aria-current="page"] {
+    color: var(--fundo); font-weight: 600; border-color: transparent;
+    background: linear-gradient(135deg, var(--neon), var(--neon-2));
+}

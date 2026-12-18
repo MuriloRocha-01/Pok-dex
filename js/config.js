@@ -16,6 +16,8 @@ export const CHAVES_ARMAZENAMENTO = Object.freeze({
     FAVORITOS: "pokedex-favoritos",
     TRADUCOES: "pokedex-traducoes",
     IMAGEM_ANIMADA: "pokedex-imagem-animada",
+    EQUIPE: "pokedex-equipe",
+    INSIGNIAS: "pokedex-insignias",
 });
 
 export const COR_PADRAO = "#888";
@@ -105,3 +107,14 @@ export const ITENS_EVOLUCAO = Object.freeze({
     "sachet": "Sachê",
     "whipped-dream": "Creme Batido",
 });
+
+export const ARENAS = Object.freeze([
+    { id: "brasa", nome: "Arena Brasa", lider: "Ignis", tipo: "fire", equipe: [59, 38, 126, 78] },
+    { id: "mare", nome: "Arena Maré", lider: "Marina", tipo: "water", equipe: [130, 134, 121, 9] },
+    { id: "raiz", nome: "Arena Raiz", lider: "Silvana", tipo: "grass", equipe: [3, 103, 71, 114] },
+    { id: "voltagem", nome: "Arena Voltagem", lider: "Volt", tipo: "electric", equipe: [135, 26, 125, 82] },
+    { id: "rocha", nome: "Arena Rocha", lider: "Pedro", tipo: "rock", equipe: [76, 95, 112, 142] },
+    { id: "mente", nome: "Arena Mente", lider: "Sofia", tipo: "psychic", equipe: [65, 97, 122, 196] },
+    { id: "geada", nome: "Arena Geada", lider: "Inverna", tipo: "ice", equipe: [87, 91, 124, 471] },
+    { id: "dragao", nome: "Arena Dragão", lider: "Draco", tipo: "dragon", equipe: [149, 373, 445, 230] },
+]);

@@ -1,0 +1,340 @@
+.cabecalho-secao {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+    margin: 8px 0 18px;
+}
+.cabecalho-secao h2 { font-family: var(--fonte-titulo); font-size: 20px; letter-spacing: .03em; }
+.contador { color: var(--neon); font-weight: 600; font-size: 14px; }
+
+.sem-favoritos {
+    text-align: center; padding: 40px 20px; border-radius: var(--raio);
+    background: var(--fundo-elevado); border: 1px dashed var(--borda); color: var(--texto-suave);
+}
+.sem-favoritos p { margin-bottom: 10px; }
+.sem-favoritos .botao { display: inline-block; margin-top: 8px; text-decoration: none; }
+
+.lista-favoritos {
+    list-style: none; display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.favorito {
+    --cor: #6b7bb8;
+    position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 14px 10px; border-radius: 18px; cursor: pointer;
+    background: #1a2240; border: 1px solid #262f52; border-top: 4px solid var(--cor);
+    color: var(--texto); font: inherit;
+    transition: transform .2s, box-shadow .2s, border-color .2s, opacity .2s;
+}
+.favorito img { width: 96px; height: 96px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45)); }
+.favorito .numero { align-self: flex-start; }
+.favorito .nome { font-weight: 600; font-size: 15px; }
+.favorito .etiquetas { justify-content: center; }
+.favorito:hover:not(:disabled) { transform: translateY(-3px); }
+.favorito[aria-pressed="true"] {
+    border-color: var(--neon); border-top-color: var(--cor);
+    box-shadow: 0 0 0 2px var(--neon), 0 0 24px rgba(94, 231, 255, .35);
+}
+.favorito:disabled { opacity: .4; cursor: not-allowed; }
+.favorito .ordem {
+    position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700; font-size: 13px;
+    color: var(--fundo); background: var(--neon); opacity: 0; transform: scale(.5);
+    transition: opacity .2s, transform .2s;
+}
+.favorito[aria-pressed="true"] .ordem { opacity: 1; transform: none; }
+
+.acoes { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.botao:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+.botao.secundario { border-color: var(--borda); background: var(--fundo-elevado); box-shadow: none; }
+
+.lista-equipe { list-style: none; display: flex; gap: 10px; margin-bottom: 20px; }
+.lista-equipe li {
+    width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center;
+    background: #1a2240; border: 1px solid var(--neon);
+}
+.lista-equipe img { width: 56px; height: 56px; object-fit: contain; }
+
+.lista-arenas { list-style: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.arena {
+    --cor: var(--neon);
+    width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left;
+    padding: 16px; border-radius: var(--raio); cursor: pointer;
+    background:
+        radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--cor) 22%, #1a2240) 0 80px, transparent 81px),
+        #1a2240;
+    border: 1px solid #262f52; border-top: 4px solid var(--cor);
+    color: var(--texto); font: inherit;
+    transition: transform .2s, box-shadow .2s;
+}
+.arena:hover, .arena:focus-visible {
+    transform: translateY(-3px); outline: none;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, .4), 0 0 24px color-mix(in srgb, var(--cor) 40%, transparent);
+}
+.arena-topo { display: flex; align-items: center; gap: 8px; width: 100%; margin-bottom: 6px; }
+.arena-tipo { font-size: 13px; color: var(--texto-suave); }
+.insignia { margin-left: auto; font-size: 12px; color: #ffd166; font-weight: 600; }
+.arena-nome { font-family: var(--fonte-titulo); font-size: 18px; letter-spacing: .03em; }
+.arena-lider { color: var(--texto-suave); font-size: 13px; }
+.arena-equipe { display: flex; gap: 4px; margin-top: 10px; }
+.arena-equipe img { width: 52px; height: 52px; object-fit: contain; }
+.arena.vencida { border-color: #ffd16655; }
+
+.batalha { --cor-arena: var(--neon); }
+.carregando-batalha { text-align: center; padding: 80px 20px; color: var(--texto-suave); }
+
+.campo {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-rows: auto auto; gap: 10px;
+    padding: 22px; border-radius: var(--raio);
+    background:
+        radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--cor-arena) 30%, #141b33), transparent 70%),
+        linear-gradient(180deg, #121a35, #1a2240);
+    border: 1px solid #262f52; border-top: 4px solid var(--cor-arena);
+}
+.lado { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.plataforma {
+    position: relative; width: 200px; height: 170px; display: grid; place-items: end center; flex: none;
+}
+.plataforma::before {
+    content: ""; position: absolute; bottom: 6px; left: 10%; right: 10%; height: 34px; border-radius: 50%;
+    background: radial-gradient(ellipse, color-mix(in srgb, var(--cor-arena) 45%, transparent), transparent 70%);
+    border: 1px solid color-mix(in srgb, var(--cor-arena) 50%, transparent);
+}
+.plataforma img {
+    position: relative; max-width: 150px; max-height: 150px; margin-bottom: 18px;
+    image-rendering: pixelated; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .5));
+    transition: opacity .5s, transform .5s;
+}
+.jogador .plataforma img { transform: scale(1.25); transform-origin: bottom; }
+.plataforma img.derrotado { opacity: 0; transform: translateY(30px); }
+.plataforma img.atacando { animation: avancar .35s ease-out; }
+.inimigo .plataforma img.atacando { animation-name: avancar-inimigo; }
+.plataforma img.tremendo { animation: tremer .4s; }
+@keyframes avancar { 50% { translate: 24px -10px; } }
+@keyframes avancar-inimigo { 50% { translate: -24px 10px; } }
+@keyframes tremer {
+    20%, 60% { translate: -6px 0; opacity: .4; }
+    40%, 80% { translate: 6px 0; opacity: 1; }
+}
+
+.painel-vida {
+    flex: 1; max-width: 320px; padding: 12px 14px; border-radius: 16px;
+    background: rgba(13, 19, 38, .85); border: 1px solid var(--borda);
+}
+.painel-topo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.painel-topo span { color: var(--texto-suave); font-size: 12px; }
+.painel-vida .etiquetas { margin-bottom: 8px; min-height: 0; }
+.barra-vida { height: 10px; border-radius: 10px; background: #0a0f1f; overflow: hidden; }
+.vida { display: block; height: 100%; border-radius: inherit; transition: width .6s ease, background .3s; }
+.vida.alta { background: linear-gradient(90deg, #22c55e, #4ade80); }
+.vida.media { background: linear-gradient(90deg, #eab308, #facc15); }
+.vida.baixa { background: linear-gradient(90deg, #dc2626, #f87171); }
+.hp-texto { display: block; text-align: right; font-size: 12px; color: var(--texto-suave); margin-top: 4px; }
+
+.comandos {
+    margin-top: 16px; padding: 16px; border-radius: var(--raio);
+    background: var(--fundo-elevado); border: 1px solid var(--borda);
+    display: grid; gap: 14px;
+}
+.mensagem { min-height: 26px; font-size: 16px; font-weight: 500; }
+.golpes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.golpe {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+    padding: 12px 14px; border-radius: 14px; cursor: pointer;
+    background: color-mix(in srgb, var(--cor-tipo) 18%, #1a2240);
+    border: 1px solid color-mix(in srgb, var(--cor-tipo) 60%, transparent);
+    border-left: 5px solid var(--cor-tipo);
+    color: var(--texto); font: inherit;
+    transition: transform .15s, box-shadow .15s;
+}
+.golpe span { font-size: 12px; color: var(--texto-suave); }
+.golpe:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 0 18px color-mix(in srgb, var(--cor-tipo) 45%, transparent); }
+.golpe:disabled { opacity: .45; cursor: default; }
+
+.trocas { display: flex; gap: 8px; flex-wrap: wrap; padding: 6px; border-radius: 16px; transition: box-shadow .3s; }
+.trocas.destaque { box-shadow: 0 0 0 2px var(--neon), 0 0 20px rgba(94, 231, 255, .3); }
+.troca {
+    --vida: 100%;
+    position: relative; width: 64px; height: 64px; border-radius: 14px; cursor: pointer;
+    display: grid; place-items: center; background: #1a2240; border: 1px solid var(--borda);
+    transition: border-color .2s, transform .2s;
+}
+.troca img { image-rendering: pixelated; }
+.troca:hover:not(:disabled) { border-color: var(--neon); transform: translateY(-2px); }
+.troca.atual { border-color: var(--neon); }
+.troca:disabled:not(.atual) { opacity: .35; cursor: default; }
+.mini-vida { position: absolute; left: 6px; right: 6px; bottom: 5px; height: 4px; border-radius: 4px; background: #0a0f1f; overflow: hidden; }
+.mini-vida::after { content: ""; position: absolute; inset: 0; width: var(--vida); background: #4ade80; }
+.comandos #desistir { justify-self: end; padding: 8px 18px; font-size: 13px; }
+
+.resultado {
+    margin-top: 16px; padding: 30px 20px; text-align: center; border-radius: var(--raio);
+    background: var(--fundo-elevado); border: 1px solid var(--borda);
+}
+.resultado-titulo { font-family: var(--fonte-titulo); font-size: 34px; margin-bottom: 8px; color: #f87171; }
+.resultado.vitoria .resultado-titulo { color: #ffd166; text-shadow: 0 0 24px rgba(255, 209, 102, .5); }
+.resultado .acoes { margin-top: 20px; }
+
+@media (max-width: 600px) {
+    .campo { padding: 14px; }
+    .lado { gap: 8px; }
+    .plataforma { width: 120px; height: 120px; }
+    .plataforma img { max-width: 100px; max-height: 100px; margin-bottom: 12px; }
+    .painel-vida { padding: 10px; }
+    .painel-topo strong { font-size: 14px; }
+    .golpes { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .golpe { padding: 10px; }
+    .golpe strong { font-size: 14px; }
+    .golpe span { font-size: 10px; }
+    .troca { width: 54px; height: 54px; }
+    .lista-favoritos { grid-template-columns: repeat(2, 1fr); }
+}
+
+.campo {
+    min-height: 460px; padding-top: 150px; isolation: isolate;
+    background: #0b1124;
+}
+.lado { position: relative; z-index: 2; }
+
+.estadio { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.ceu {
+    position: absolute; inset: 0 0 auto; height: 50%;
+    background: linear-gradient(180deg, #050914, color-mix(in srgb, var(--cor-arena) 18%, #0b1124));
+}
+.refletor {
+    position: absolute; top: -40px; width: 220px; height: 420px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 75%);
+    filter: blur(6px); opacity: .55; transform-origin: top center;
+    animation: varrer 7s ease-in-out infinite alternate;
+}
+.refletor.esquerdo { left: 8%; clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); transform: rotate(-18deg); }
+.refletor.direito { right: 8%; clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); transform: rotate(18deg); animation-delay: -3.5s; }
+.refletor::before {
+    content: ""; position: absolute; top: 36px; left: 50%; width: 26px; height: 26px; translate: -50% 0;
+    border-radius: 50%; background: #fff; box-shadow: 0 0 30px 12px rgba(255, 255, 255, .6);
+}
+@keyframes varrer {
+    from { rotate: -6deg; }
+    to { rotate: 6deg; }
+}
+
+.torcida {
+    position: absolute; left: -20px; right: -20px; background-repeat: repeat-x;
+    animation: pular 1.4s ease-in-out infinite;
+}
+.fundo-torcida {
+    top: 38px; height: 70px; opacity: .55;
+    background-image:
+        radial-gradient(circle at 12px 14px, #8a93b8 7px, transparent 8px),
+        radial-gradient(ellipse 13px 16px at 12px 34px, #3a4470 12px, transparent 13px),
+        radial-gradient(circle at 36px 20px, #c08a6b 7px, transparent 8px),
+        radial-gradient(ellipse 13px 16px at 36px 40px, color-mix(in srgb, var(--cor-arena) 55%, #2a3160) 12px, transparent 13px);
+    background-size: 48px 70px;
+    animation-duration: 1.8s; animation-delay: -.6s;
+}
+.frente-torcida {
+    top: 72px; height: 90px;
+    background-image:
+        radial-gradient(circle at 16px 18px, #e0b394 9px, transparent 10px),
+        radial-gradient(ellipse 17px 22px at 16px 46px, var(--cor-arena) 16px, transparent 17px),
+        radial-gradient(circle at 48px 24px, #8d5a3b 9px, transparent 10px),
+        radial-gradient(ellipse 17px 22px at 48px 52px, #4b5ba8 16px, transparent 17px),
+        radial-gradient(circle at 80px 16px, #f1c8a8 9px, transparent 10px),
+        radial-gradient(ellipse 17px 22px at 80px 44px, #e85d75 16px, transparent 17px);
+    background-size: 96px 90px;
+}
+.faixas-torcida {
+    position: absolute; top: 120px; left: 0; right: 0; height: 26px;
+    background:
+        linear-gradient(90deg, transparent 0 6%, var(--cor-arena) 6% 18%, transparent 18% 44%, #ffd166 44% 54%, transparent 54% 76%, var(--cor-arena) 76% 90%, transparent 90%);
+    opacity: .85;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .5);
+}
+.faixas-torcida::after {
+    content: ""; position: absolute; inset: 26px 0 auto; height: 6px; background: #05080f;
+}
+@keyframes pular {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -4px; }
+}
+.campo.vibrando .torcida { animation-duration: .35s; }
+.campo.vibrando .faixas-torcida { animation: balancar .35s ease-in-out 4; }
+@keyframes balancar { 50% { translate: 0 -5px; } }
+
+.gramado {
+    position: absolute; left: -10%; right: -10%; bottom: -40px; top: 152px;
+    background:
+        radial-gradient(ellipse 120px 40px at 50% 52%, transparent 96%, rgba(255, 255, 255, .35) 97% 99%, transparent 100%),
+        linear-gradient(90deg, transparent calc(50% - 1px), rgba(255, 255, 255, .3) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 80px, transparent 80px 160px),
+        linear-gradient(180deg, color-mix(in srgb, var(--cor-arena) 25%, #1d3b2a), color-mix(in srgb, var(--cor-arena) 15%, #10241a));
+    border-top: 3px solid rgba(255, 255, 255, .25);
+    transform: perspective(600px) rotateX(38deg); transform-origin: top;
+}
+
+.plataforma { overflow: visible; }
+.plataforma img { z-index: 1; }
+.treinador { position: absolute; z-index: 0; overflow: visible; }
+.treinador .sombra { fill: rgba(0, 0, 0, .35); }
+.treinador .calca { fill: #2b3566; }
+.treinador .cinto, .treinador .sola { fill: #11162b; }
+.treinador .fivela { fill: #ffd166; }
+.treinador .tenis { fill: var(--cor-arena); }
+.treinador .jaqueta { fill: var(--cor-arena); }
+.treinador .detalhe, .treinador .gola { fill: #f4f6ff; }
+.treinador .braco { fill: color-mix(in srgb, var(--cor-arena) 80%, #000); }
+.treinador .ziper { fill: #11162b; }
+.treinador .luva { fill: #11162b; }
+.treinador .pele { fill: #e8b896; }
+.treinador .cabelo { fill: #3a2a20; }
+.treinador .olho { fill: #11162b; }
+.treinador .boca { stroke: #8a4a3a; stroke-width: 1.5; stroke-linecap: round; }
+.treinador .bone { fill: #11162b; }
+.treinador .aba { fill: var(--cor-arena); }
+.treinador .emblema { fill: var(--cor-arena); }
+.treinador.meu .jaqueta, .treinador.meu .tenis, .treinador.meu .aba, .treinador.meu .emblema { fill: #5ee7ff; }
+.treinador.meu .braco { fill: #2fa9c2; }
+.treinador.meu .bone { fill: #f4f6ff; }
+.treinador.meu .calca { fill: #1b2140; }
+.treinador.meu .pele { fill: #c98e6b; }
+.treinador.meu .cabelo { fill: #11162b; }
+.treinador.lider { width: 62px; right: -6px; bottom: 34px; }
+.treinador.meu { width: 110px; left: -38px; bottom: -14px; }
+
+@media (max-width: 600px) {
+    .campo { min-height: 380px; padding-top: 120px; }
+    .fundo-torcida { top: 28px; }
+    .frente-torcida { top: 54px; }
+    .faixas-torcida { top: 96px; }
+    .gramado { top: 122px; }
+    .treinador.lider { width: 40px; right: -4px; }
+    .treinador.meu { width: 66px; left: -18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .torcida, .refletor { animation: none; }
+}
+
+@media (max-width: 400px) {
+    .campo { min-height: 340px; padding: 110px 8px 10px; }
+    .lado { gap: 4px; }
+    .plataforma { width: 104px; height: 104px; }
+    .plataforma img { max-width: 84px; max-height: 84px; margin-bottom: 10px; }
+    .jogador .plataforma img { transform: scale(1.15); }
+    .painel-vida { max-width: 160px; padding: 8px 10px; border-radius: 12px; }
+    .painel-vida .etiquetas { display: none; }
+    .painel-topo { flex-direction: column; gap: 0; margin-bottom: 4px; }
+    .painel-topo strong { font-size: 13px; }
+    .painel-topo span { font-size: 10px; }
+    .barra-vida { height: 8px; }
+    .hp-texto { font-size: 11px; }
+    .treinador.lider { width: 34px; right: -2px; bottom: 30px; }
+    .treinador.meu { width: 56px; left: -12px; }
+    .comandos { padding: 12px; gap: 10px; }
+    .mensagem { font-size: 14px; min-height: 40px; }
+    .golpes { gap: 6px; }
+    .golpe { padding: 8px; border-left-width: 4px; }
+    .golpe strong { font-size: 13px; }
+    .trocas { gap: 6px; justify-content: space-between; }
+    .troca { width: 52px; height: 52px; }
+    .troca img { width: 40px; height: 40px; }
+}

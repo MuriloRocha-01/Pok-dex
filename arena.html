@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Monte sua equipe com os Pokémon favoritos e enfrente as arenas.">
+    <meta name="theme-color" content="#0d1326">
+    <title>Pokédex · Arena</title>
+    <link rel="icon" href="./favicons/pokeball.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/lobby.css">
+    <link rel="stylesheet" href="./css/arena.css">
+</head>
+<body>
+    <div class="fundo" aria-hidden="true">
+        <span class="marca-dagua"></span>
+        <span class="pontos"></span>
+    </div>
+
+    <header class="topo">
+        <nav class="abas" aria-label="Seções">
+            <a href="./">Pokédex</a>
+            <a href="./arena.html" aria-current="page">Arena</a>
+        </nav>
+        <div class="marca">
+            <span class="pokebola" aria-hidden="true"></span>
+            <div>
+                <h1>Arena</h1>
+                <p class="subtitulo">Monte sua equipe com <span>4</span> favoritos e conquiste as insígnias</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        <section id="tela-equipe" aria-labelledby="titulo-equipe">
+            <div class="cabecalho-secao">
+                <h2 id="titulo-equipe">1. Escolha sua equipe</h2>
+                <p class="contador" id="contador" aria-live="polite">0 de 4 escolhidos</p>
+            </div>
+
+            <div class="sem-favoritos" id="sem-favoritos" hidden>
+                <p>Você ainda não tem Pokémon favoritos.</p>
+                <p>Abra um Pokémon e toque na ♡ para favoritar. Você pode favoritar quantos quiser e escolher 4 para lutar.</p>
+                <a class="botao" href="./">Ir para a Pokédex</a>
+            </div>
+
+            <ul class="lista-favoritos" id="lista-favoritos"></ul>
+
+            <div class="acoes">
+                <button type="button" class="botao" id="ir-arenas" disabled>Escolher arena →</button>
+            </div>
+        </section>
+
+        <section id="tela-arenas" aria-labelledby="titulo-arenas" hidden>
+            <div class="cabecalho-secao">
+                <h2 id="titulo-arenas">2. Escolha a arena</h2>
+                <p class="contador" id="total-insignias"></p>
+            </div>
+            <ul class="lista-equipe" id="resumo-equipe" aria-label="Sua equipe"></ul>
+            <ul class="lista-arenas" id="lista-arenas"></ul>
+            <div class="acoes">
+                <button type="button" class="botao secundario" id="voltar-equipe">← Trocar equipe</button>
+            </div>
+        </section>
+
+        <section id="tela-batalha" class="batalha" aria-labelledby="titulo-batalha" hidden>
+            <h2 id="titulo-batalha" class="sr-only">Batalha</h2>
+            <p class="carregando-batalha" id="carregando-batalha">Preparando a batalha…</p>
+
+            <div class="campo" id="campo" hidden>
+                <div class="estadio" aria-hidden="true">
+                    <span class="ceu"></span>
+                    <span class="refletor esquerdo"></span>
+                    <span class="refletor direito"></span>
+                    <span class="torcida fundo-torcida"></span>
+                    <span class="torcida frente-torcida"></span>
+                    <span class="faixas-torcida"></span>
+                    <span class="gramado"></span>
+                </div>
+                <div class="lado inimigo">
+                    <div class="painel-vida" id="painel-inimigo"></div>
+                    <div class="plataforma">
+                <svg class="treinador lider" viewBox="0 0 100 200" aria-hidden="true">
+                        <ellipse class="sombra" cx="50" cy="195" rx="36" ry="5"></ellipse>
+                        <path class="tenis" d="M27 178 q-2 10 6 12 h14 q4 0 3 -6 l-2 -8 z M53 176 l-2 8 q-1 6 3 6 h16 q7 -2 4 -12 z"></path>
+                        <path class="sola" d="M31 188 h18 v3 h-18 z M53 188 h20 v3 h-20 z"></path>
+                        <path class="calca" d="M31 116 h38 l-1 62 h-14 l-4 -46 l-4 46 h-14 z"></path>
+                        <path class="cinto" d="M30 112 h40 v7 h-40 z"></path>
+                        <circle class="fivela" cx="50" cy="115.5" r="3"></circle>
+                        <path class="braco" d="M27 66 q-9 4 -10 18 l-3 24 h10 l4 -22 z M73 66 q9 4 10 18 l3 24 h-10 l-4 -22 z"></path>
+                        <path class="jaqueta" d="M30 62 q20 -10 40 0 l3 52 h-46 z"></path>
+                        <path class="detalhe" d="M30 62 l6 0 l-2 52 h-7 z M70 62 l-6 0 l2 52 h7 z M17 92 l10 2 l-1 6 l-10 -2 z M83 92 l-10 2 l1 6 l10 -2 z"></path>
+                        <path class="ziper" d="M49 64 h2 v50 h-2 z"></path>
+                        <path class="gola" d="M38 60 q12 8 24 0 l-2 8 q-10 6 -20 0 z"></path>
+                        <circle class="luva" cx="18" cy="110" r="6"></circle>
+                        <circle class="luva" cx="82" cy="110" r="6"></circle>
+                        <path class="pescoco pele" d="M45 50 h10 v10 h-10 z"></path>
+                        <ellipse class="pele" cx="50" cy="40" rx="15" ry="16"></ellipse>
+                        <path class="cabelo" d="M34 38 q-2 14 6 16 l-2 -10 z M66 38 q2 14 -6 16 l2 -10 z"></path>
+                        <circle class="olho" cx="44" cy="42" r="1.8"></circle>
+                        <circle class="olho" cx="56" cy="42" r="1.8"></circle>
+                        <path class="boca" d="M46 49 q4 3 8 0" fill="none"></path>
+                        <path class="bone" d="M33 36 q1 -20 17 -20 q16 0 17 20 z"></path>
+                        <path class="aba" d="M24 34 q10 -4 22 0 v4 h-22 z"></path>
+                        <path class="emblema" d="M50 20 l2.5 5 5.5 .8 -4 3.9 1 5.5 -5 -2.6 -5 2.6 1 -5.5 -4 -3.9 5.5 -.8 z"></path>
+                    </svg>
+                    <img id="sprite-inimigo" alt="">
+                </div>
+                </div>
+                <div class="lado jogador">
+                    <div class="plataforma">
+                <svg class="treinador meu" viewBox="0 0 100 200" aria-hidden="true">
+                        <ellipse class="sombra" cx="50" cy="195" rx="36" ry="5"></ellipse>
+                        <path class="tenis" d="M27 178 q-2 10 6 12 h14 q4 0 3 -6 l-2 -8 z M53 176 l-2 8 q-1 6 3 6 h16 q7 -2 4 -12 z"></path>
+                        <path class="sola" d="M31 188 h18 v3 h-18 z M53 188 h20 v3 h-20 z"></path>
+                        <path class="calca" d="M31 116 h38 l-1 62 h-14 l-4 -46 l-4 46 h-14 z"></path>
+                        <path class="cinto" d="M30 112 h40 v7 h-40 z"></path>
+                        <circle class="fivela" cx="50" cy="115.5" r="3"></circle>
+                        <path class="braco" d="M27 66 q-9 4 -10 18 l-3 24 h10 l4 -22 z M73 66 q9 4 10 18 l3 24 h-10 l-4 -22 z"></path>
+                        <path class="jaqueta" d="M30 62 q20 -10 40 0 l3 52 h-46 z"></path>
+                        <path class="detalhe" d="M30 62 l6 0 l-2 52 h-7 z M70 62 l-6 0 l2 52 h7 z M17 92 l10 2 l-1 6 l-10 -2 z M83 92 l-10 2 l1 6 l10 -2 z"></path>
+                        <path class="ziper" d="M49 64 h2 v50 h-2 z"></path>
+                        <path class="gola" d="M38 60 q12 8 24 0 l-2 8 q-10 6 -20 0 z"></path>
+                        <circle class="luva" cx="18" cy="110" r="6"></circle>
+                        <circle class="luva" cx="82" cy="110" r="6"></circle>
+                        <path class="pescoco pele" d="M45 50 h10 v10 h-10 z"></path>
+                        <ellipse class="pele" cx="50" cy="40" rx="15" ry="16"></ellipse>
+                        <path class="cabelo" d="M34 38 q-2 14 6 16 l-2 -10 z M66 38 q2 14 -6 16 l2 -10 z"></path>
+                        <circle class="olho" cx="44" cy="42" r="1.8"></circle>
+                        <circle class="olho" cx="56" cy="42" r="1.8"></circle>
+                        <path class="boca" d="M46 49 q4 3 8 0" fill="none"></path>
+                        <path class="bone" d="M33 36 q1 -20 17 -20 q16 0 17 20 z"></path>
+                        <path class="aba" d="M54 34 q12 -4 22 0 v4 h-22 z"></path>
+                        <path class="emblema" d="M50 20 l2.5 5 5.5 .8 -4 3.9 1 5.5 -5 -2.6 -5 2.6 1 -5.5 -4 -3.9 5.5 -.8 z"></path>
+                    </svg>
+                    <img id="sprite-jogador" alt="">
+                </div>
+                    <div class="painel-vida" id="painel-jogador"></div>
+                </div>
+            </div>
+
+            <div class="comandos" id="comandos" hidden>
+                <p class="mensagem" id="mensagem" role="status" aria-live="polite"></p>
+                <div class="golpes" id="golpes"></div>
+                <div class="trocas" id="trocas" aria-label="Trocar Pokémon"></div>
+                <button type="button" class="botao secundario" id="desistir">Desistir</button>
+            </div>
+
+            <div class="resultado" id="resultado" hidden>
+                <p class="resultado-titulo" id="resultado-titulo"></p>
+                <p id="resultado-texto"></p>
+                <div class="acoes">
+                    <button type="button" class="botao" id="lutar-de-novo">Lutar de novo</button>
+                    <button type="button" class="botao secundario" id="voltar-arenas">Voltar às arenas</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="erro" id="erro" role="alert" hidden>
+            <p id="erro-texto">Não foi possível carregar a batalha.</p>
+            <button type="button" class="botao" id="erro-voltar">Voltar às arenas</button>
+        </div>
+    </main>
+
+    <script type="module" src="./js/arena.js"></script>
+</body>
+</html>

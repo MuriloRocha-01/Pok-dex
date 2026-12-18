@@ -36,6 +36,14 @@ Este projeto foi desenvolvido para **praticar e reforçar conceitos como:**
 - Footer com links de navegação, fontes de dados e autor
 - Clicar num Pokémon abre a tela de detalhes, com transição suave entre as páginas
 
+### Arena (`arena.html`)
+
+- Favorite quantos Pokémon quiser e escolha 4 para formar a equipe
+- 8 arenas com líderes e equipes de tipos diferentes
+- Batalha por turnos: você escolhe o golpe ou troca de Pokémon a cada turno
+- Golpes, status e vantagens de tipo vêm da PokeAPI (nível 50, bônus do mesmo tipo, precisão e velocidade)
+- Insígnias conquistadas ficam salvas no navegador
+
 ### Tela de detalhes (`pokemon.html`)
 
 
@@ -91,11 +99,15 @@ Também funciona com a extensão **Live Server** do VS Code.
 ```
 ├── index.html            # lobby
 ├── pokemon.html          # detalhes
+├── arena.html            # arena de batalhas
 ├── css/lobby.css         # estilo do lobby
 ├── css/index.css         # estilo dos detalhes
+├── css/arena.css         # estilo da arena
 ├── js/
 │   ├── lobby.js          # lobby: lista, filtros e paginação
 │   ├── main.js           # detalhes: estado, busca e eventos
+│   ├── arena.js          # arena: equipe, arenas e tela de batalha
+│   ├── batalha.js        # regras da batalha (dano, tipos, turnos)
 │   ├── dom.js            # funções para criar elementos
 │   ├── api.js            # chamadas à PokeAPI (timeout, cache e erros)
 │   ├── render.js         # montagem da tela

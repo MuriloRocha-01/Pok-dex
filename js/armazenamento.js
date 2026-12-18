@@ -58,3 +58,25 @@ export const cacheTraducoes = {
         gravar(CHAVES_ARMAZENAMENTO.TRADUCOES, { ...traducoes, [texto]: traducao });
     },
 };
+
+export const equipeSalva = {
+    obter() {
+        const salva = ler(CHAVES_ARMAZENAMENTO.EQUIPE, []);
+        return Array.isArray(salva) ? salva.filter(Number.isInteger) : [];
+    },
+
+    guardar(ids) {
+        gravar(CHAVES_ARMAZENAMENTO.EQUIPE, ids);
+    },
+};
+
+export const insignias = {
+    obter() {
+        const salvas = ler(CHAVES_ARMAZENAMENTO.INSIGNIAS, []);
+        return new Set(Array.isArray(salvas) ? salvas : []);
+    },
+
+    conquistar(idDaArena) {
+        gravar(CHAVES_ARMAZENAMENTO.INSIGNIAS, [...new Set([...this.obter(), idDaArena])]);
+    },
+};

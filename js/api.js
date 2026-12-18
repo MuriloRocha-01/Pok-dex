@@ -94,3 +94,74 @@ export async function buscarTipos(id) {
     const { types } = await buscarJson(`${CONFIG.API_URL}/pokemon/${id}`);
     return types.map(({ type }) => type.name);
 }
+
+const MAXIMO_GOLPES_CANDIDATOS = 14;
+const GOLPE_RESERVA = "tackle";
+
+async function buscarGolpe(url) {
+    const golpe = await buscarJson(url);
+    return {
+        nome: golpe.name,
+        tipo: golpe.type.name,
+        poder: golpe.power,
+        precisao: golpe.accuracy,
+        classe: golpe.damage_class.name,
+    };
+}
+
+function golpesCandidatos(moves) {
+    const nivelMaximo = ({ version_group_details: detalhes }) => Math.max(
+        ...detalhes.filter(({ move_learn_method: metodo }) => metodo.name === "level-up").map(({ level_learned_at: nivel }) => nivel),
+        -1,
+    );
+
+    return moves
+        .map((item) => ({ url: item.move.url, nivel: nivelMaximo(item) }))
+        .filter(({ nivel }) => nivel >= 0)
+        .sort((a, b) => b.nivel - a.nivel)
+        .slice(0, MAXIMO_GOLPES_CANDIDATOS)
+        .map(({ url }) => url);
+}
+
+export async function buscarLutador(id, selecionarGolpes) {
+    const pokemon = await buscarJson(`${CONFIG.API_URL}/pokemon/${id}`);
+    const tipos = pokemon.types.map(({ type }) => type.name);
+    const status = Object.fromEntries(pokemon.stats.map(({ stat, base_stat: valor }) => [stat.name, valor]));
+
+    const candidatos = (await Promise.all(golpesCandidatos(pokemon.moves).map((url) => ignorarFalha(buscarGolpe(url)))))
+        .filter(Boolean);
+    let golpes = selecionarGolpes(candidatos, tipos);
+    if (!golpes.length) golpes = [await buscarGolpe(`${CONFIG.API_URL}/move/${GOLPE_RESERVA}`)];
+
+    const animados = pokemon.sprites.versions?.["generation-v"]?.["black-white"]?.animated ?? {};
+
+    return {
+        id: pokemon.id,
+        nome: pokemon.name,
+        tipos,
+        golpes,
+        base: {
+            hp: status.hp,
+            ataque: status.attack,
+            defesa: status.defense,
+            ataqueEspecial: status["special-attack"],
+            defesaEspecial: status["special-defense"],
+            velocidade: status.speed,
+        },
+        sprites: {
+            frente: animados.front_default ?? pokemon.sprites.front_default ?? CONFIG.arteUrl(pokemon.id),
+            costas: animados.back_default ?? pokemon.sprites.back_default ?? CONFIG.arteUrl(pokemon.id),
+        },
+    };
+}
+
+export async function buscarDefesasDosTipos(tipos) {
+    const respostas = await Promise.all(tipos.map((tipo) => buscarJson(`${CONFIG.API_URL}/type/${tipo}`)));
+    const nomes = (lista) => lista.map(({ name }) => name);
+
+    return Object.fromEntries(respostas.map(({ name, damage_relations: relacoes }) => [name, {
+        dobro: nomes(relacoes.double_damage_from),
+        metade: nomes(relacoes.half_damage_from),
+        imune: nomes(relacoes.no_damage_from),
+    }]));
+}
